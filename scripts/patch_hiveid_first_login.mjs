@@ -58,30 +58,3 @@ replaceOnce(
     return { success: result.rowCount === 1 };
   }`,
 );
-
-replaceCount(
-  '/app/src/storage/postgres-user.storage.ts',
-  `    return {
-      userId: row.user_id,
-      email: row.email,
-      password: row.password,
-      lastSelectedProviderId: row.last_selected_provider_id,
-      mustChangePassword: row.must_change_password,
-      contactEmail: row.contact_email,
-      emailVerifiedAt: row.email_verified_at,
-      roles: row.roles,
-      permissions: row.permissions,
-      ...row.data,`,
-  `    return {
-      ...row.data,
-      userId: row.user_id,
-      email: row.email,
-      password: row.password,
-      lastSelectedProviderId: row.last_selected_provider_id,
-      mustChangePassword: row.must_change_password,
-      contactEmail: row.contact_email,
-      emailVerifiedAt: row.email_verified_at,
-      roles: row.roles,
-      permissions: row.permissions,`,
-  3,
-);
