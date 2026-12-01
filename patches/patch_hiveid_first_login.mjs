@@ -8,14 +8,6 @@ function replaceOnce(path, before, after) {
   writeFileSync(path, source.replace(before, after));
 }
 
-function replaceCount(path, before, after, expectedCount) {
-  const source = readFileSync(path, 'utf8');
-  if (source.split(before).length - 1 !== expectedCount) {
-    throw new Error(`Expected ${expectedCount} user projections in ${path}`);
-  }
-  writeFileSync(path, source.replaceAll(before, after));
-}
-
 replaceOnce(
   '/app/src/modules/auth/auth.service.ts',
   `    if (!user.mustChangePassword) {

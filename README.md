@@ -258,11 +258,11 @@ repositories.
   The Docker build does not include their sibling development checkouts.
 - The TMX, server, and HiveID Dockerfiles make pnpm's minimum release age non-strict during installation.
   pnpm still prefers mature packages but accepts a required newer version when no mature version satisfies the dependency range.
-- [`scripts/patch_tmx_root.mjs`](scripts/patch_tmx_root.mjs) adds a root-path case to TMX's `src/services/publishing/publicUrl.ts`.
+- [`patches/patch_tmx_root.mjs`](patches/patch_tmx_root.mjs) adds a root-path case to TMX's `src/services/publishing/publicUrl.ts`.
   The web build sets `BASE_URL` to empty because TMX is served at `/`.
 - [`Dockerfile.pub`](Dockerfile.pub) adds [`pub-config.js`](pub-config.js) to the public viewer.
   The script points its API and Socket.IO connections at this deployment's origin.
   The build sets `BASE_URL=pub` for assets under `/pub/`.
-- [`scripts/patch_hiveid_first_login.mjs`](scripts/patch_hiveid_first_login.mjs) rejects reused first-login tokens in HiveID.
+- [`patches/patch_hiveid_first_login.mjs`](patches/patch_hiveid_first_login.mjs) rejects reused first-login tokens in HiveID.
   It also gives database columns priority over stale JSON fields.
   The upstream code otherwise permits first-login token replay and can lose the last selected provider after a password reset.
