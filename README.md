@@ -124,8 +124,8 @@ The server receives the public key and calls HiveID when it needs a tournament t
    These commands print the values to paste into `.env`:
 
    ```sh
-   printf 'JWT_PRIVATE_KEY=%s\n' "$(awk 'BEGIN { ORS="" } { print $0 "\\n" }' jwt-private.pem)"
-   printf 'JWT_PUBLIC_KEY=%s\n' "$(awk 'BEGIN { ORS="" } { print $0 "\\n" }' jwt-public.pem)"
+   printf "JWT_PRIVATE_KEY='%s'\n" "$(awk 'BEGIN { ORS="" } { print $0 "\\n" }' jwt-private.pem)"
+   printf "JWT_PUBLIC_KEY='%s'\n" "$(awk 'BEGIN { ORS="" } { print $0 "\\n" }' jwt-public.pem)"
    ```
 
    You MUST keep the private key out of version control.
